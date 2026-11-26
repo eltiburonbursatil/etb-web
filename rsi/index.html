@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI Panel Líder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tablero de mesa de dinero, directo, para inversores y brokers
+   IDEA: la pizarra de cotizaciones de ETB: una fila por papel, del más sobrevendido al más fuerte
+   PICTURE: la tabla misma, con medidor RSI 0–100 (zonas 30/70) y barra de variación anual
+   COLOUR and TYPE: paleta de tiburonbursatil.com.ar (deep, navy, electric, cyan, green, red); Bebas Neue + Outfit
+   LAYOUT: título con el hallazgo, tres cifras clave, la tabla a todo ancho, nota de fuente */
+:root{color-scheme:dark;--deep:#03050f;--navy:#060b22;--blue1:#0b1540;--blue2:#0e2060;--blue3:#1338a0;--accent:#1e6fff;--electric:#3d9bff;--cyan:#00d4ff;--green:#00e5a0;--red:#ff4d6d;--gold:#ffd166;--white:#eef4ff;--muted:#6a8cb5;--border:rgba(61,155,255,.16);--card:rgba(11,21,64,.55);--glow:rgba(30,111,255,.4);--r:16px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(30,111,255,.22),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(0,212,255,.10),transparent 60%),var(--deep);color:var(--white);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:500;margin-bottom:18px}
+.brand svg{width:28px;height:28px}
+.brand b{color:var(--white);font-weight:700}
+h1{font:400 clamp(38px,5.4vw,58px)/1.02 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:0 0 10px;text-wrap:balance}
+.lede{color:#b9cbea;max-width:68ch;margin:0 0 26px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(6px)}
+.kpi .l{color:var(--muted);font-size:14px}
+.kpi .v{font:400 clamp(34px,4vw,44px)/1 "Bebas Neue",sans-serif;margin-top:6px;white-space:nowrap}
+.kpi .s{color:#9fb6da;font-size:13px;margin-top:4px}
+.board{background:linear-gradient(180deg,rgba(14,32,96,.45),rgba(6,11,34,.75));border:1px solid var(--border);border-radius:var(--r);box-shadow:0 20px 60px -20px var(--glow);overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 18px;border-bottom:1px solid var(--border);color:#9fb6da;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:600;color:var(--muted);font-size:13px;text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid rgba(61,155,255,.08);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(30,111,255,.08)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk{color:var(--muted);width:36px;font-variant-numeric:tabular-nums}
+.tk{font:400 24px/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.nm{display:block;color:var(--muted);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.rsiv{font-weight:700;font-size:17px}
+.gauge{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(0,229,160,.22) 0 30%,rgba(61,155,255,.12) 30% 70%,rgba(255,77,109,.22) 70% 100%);min-width:140px}
+.gauge::before,.gauge::after{content:"";position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(238,244,255,.25)}
+.gauge::before{left:30%}.gauge::after{left:70%}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--deep);box-shadow:0 0 12px currentColor;background:currentColor}
+.ytd{display:grid;grid-template-columns:minmax(0,1fr) 70px;align-items:center;gap:10px;min-width:180px}
+.bar{position:relative;height:10px}
+.bar::before{content:"";position:absolute;left:84%;top:-4px;bottom:-4px;width:1px;background:rgba(238,244,255,.3)}
+.bar span{position:absolute;top:0;bottom:0;border-radius:3px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:8px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6}
+.foot a{color:var(--electric)}
+.up{color:var(--green)}.dn{color:var(--red)}
+@media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}.gauge{min-width:90px}.ytd{min-width:130px;grid-template-columns:minmax(0,1fr) 60px}.nm{max-width:120px}th,td{padding:10px 8px}}
+@media(max-width:480px){.nm{display:none}.rk{display:none}.tag{display:none}}
+@media(prefers-reduced-motion:no-preference){.dot{transition:left .8s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1e6fff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs><path d="M2 22c6-1 10-4 13-14 2 5 4 9 9 11 2 1 4 1 6 0-3 4-8 6-14 6S5 24 2 22z" fill="url(#g)"/></svg>
+    <span><b>El Tiburón Bursátil</b> · Panel líder S&amp;P Merval</span>
+  </div>
+  <h1 id="title">Panel líder: RSI de menor a mayor</h1>
+  <p class="lede" id="lede"></p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="board">
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>RSI &lt; 30 · sobreventa</span>
+      <span><i style="background:var(--electric)"></i>30–70 · neutral</span>
+      <span><i style="background:var(--red)"></i>RSI &gt; 70 · sobrecompra</span>
+      <span>Variación año: <b class="up">verde</b> sube, <b class="dn">rojo</b> baja</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="rk">#</th><th>Especie</th><th class="num hide-s">Precio (ARS)</th><th class="num">RSI 14</th><th class="hide-s">Zona RSI</th><th>Variación en el año</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="foot">
+    Actualizado el jueves 26/11/2026 a las 16:35 hs con precios de BYMA (vía Yahoo Finance, con demora). RSI de Wilder de 14 ruedas calculado sobre cierres diarios, incluyendo el precio de hoy. Variación en el año en pesos, desde el último cierre de 2025 (30/12/2025) hasta el precio actual. Cruzado con el screener de TradingView. No constituye recomendación de inversión. · <a href="https://tiburonbursatil.com.ar">tiburonbursatil.com.ar</a>
+  </p>
+</div>
+
+<script>
+{
+const D=[
+ ["ALUA","Aluar",841,55.57,-15.35],
+ ["BBAR","BBVA Argentina",5400,33.44,-40.92],
+ ["BMA","Banco Macro",9140,37.99,-32.65],
+ ["BYMA","Bolsas y Mercados Argentinos",196.5,39.05,-32.42],
+ ["CEPU","Central Puerto",1925,58.65,-26.32],
+ ["COME","Sociedad Comercial del Plata",28.77,33.08,-51.65],
+ ["CRES","Cresud",1495,41.15,-22.05],
+ ["EDN","Edenor",1108,30.19,-52.57],
+ ["GGAL","Grupo Financiero Galicia",4915,42.32,-40.06],
+ ["IRSA","IRSA",1975,40.17,-22.55],
+ ["LOMA","Loma Negra",3145,61.97,-19.05],
+ ["METR","Metrogas",1903,35.95,-25.30],
+ ["PAMP","Pampa Energía",4595,51.13,-12.64],
+ ["SUPV","Grupo Supervielle",1752,35.76,-50.92],
+ ["TECO2","Telecom Argentina",3890,59.49,10.28],
+ ["TGNO4","Transportadora de Gas del Norte",2712.5,51.37,-43.52],
+ ["TGSU2","Transportadora de Gas del Sur",7415,46.56,-20.48],
+ ["TRAN","Transener",2288,55.72,-36.04],
+ ["TXAR","Ternium Argentina",706.5,49.87,5.13],
+ ["VALO","Grupo Financiero Valores",503.5,40.33,-8.54],
+ ["YPFD","YPF",5965,33.95,9.25]
+].sort((a,b)=>a[3]-b[3]);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(n,d=2)=>n.toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fp=n=>(n>0?"+":"")+f(n)+"%";
+const zone=r=>r<30?["Sobreventa","var(--green)"]:r>70?["Sobrecompra","var(--red)"]:r<40?["Débil","var(--cyan)"]:["Neutral","var(--electric)"];
+
+// escala de la barra anual: de -60% a +12%, cero en 84%
+const MIN=-60,MAX=12,ZERO=(0-MIN)/(MAX-MIN)*100;
+const ytdBar=v=>{const x=(Math.max(MIN,Math.min(MAX,v))-MIN)/(MAX-MIN)*100;
+  const l=Math.min(x,ZERO),w=Math.abs(x-ZERO);const c=v>=0?"var(--green)":"var(--red)";
+  return `<div class="bar"><span style="left:${l}%;width:${w}%;background:${c};box-shadow:0 0 10px ${v>=0?"rgba(0,229,160,.35)":"rgba(255,77,109,.3)"}"></span></div>`};
+
+document.getElementById("rows").innerHTML=D.map((d,i)=>{const[t,n,p,r,y]=d;const[z,c]=zone(r);
+  const tag=r<30?`<span class="tag" style="background:rgba(0,229,160,.15);color:var(--green)">sobreventa</span>`:"";
+  return `<tr>
+   <td class="rk">${i+1}</td>
+   <td><span class="tk">${esc(t)}</span>${tag}<span class="nm">${esc(n)}</span></td>
+   <td class="num hide-s">$ ${f(p,p<100?2:p%1?1:0)}</td>
+   <td class="num rsiv" style="color:${c}">${f(r)}</td>
+   <td class="hide-s"><div class="gauge" title="${esc(z)}"><span class="dot" style="left:${r}%;color:${c}"></span></div></td>
+   <td><div class="ytd">${ytdBar(y)}<span class="num ${y>=0?"up":"dn"}" style="font-weight:600">${fp(y)}</span></div></td>
+  </tr>`}).join("");
+
+const rs=D.map(d=>d[3]).sort((a,b)=>a-b),ys=D.map(d=>d[4]);
+const med=rs.length%2?rs[(rs.length-1)/2]:(rs[rs.length/2-1]+rs[rs.length/2])/2;
+const avgY=ys.reduce((a,b)=>a+b,0)/ys.length;
+const pos=D.filter(d=>d[4]>0).map(d=>d[0]);
+const worst=[...D].sort((a,b)=>a[4]-b[4])[0];
+const under40=D.filter(d=>d[3]<40).length;
+
+document.getElementById("lede").textContent=`${under40} de los ${D.length} papeles tienen RSI por debajo de 40 y solo ${D[0][0]} está en sobreventa (${f(D[0][3])}). En el año, ${D.length-pos.length} de ${D.length} acumulan baja en pesos; solo ${pos.join(", ")} suben.`;
+
+const K=[
+ ["RSI más bajo",D[0][0]+" "+f(D[0][3]),"var(--green)",D[0][1]+" · "+fp(D[0][4])+" en el año"],
+ ["RSI mediano del panel",f(med),"var(--electric)",`${under40} especies con RSI < 40`],
+ ["Variación promedio en el año",fp(avgY),"var(--red)",`Peor: ${worst[0]} ${fp(worst[4])}`]
+];
+document.getElementById("kpis").innerHTML=K.map(k=>`<div class="kpi"><div class="l">${esc(k[0])}</div><div class="v" style="color:${k[2]}">${esc(k[1])}</div><div class="s">${esc(k[3])}</div></div>`).join("");
+}
+</script>
+</body>
+</html>
