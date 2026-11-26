@@ -1,0 +1,36 @@
+name: Actualizar dólar
+
+on:
+  schedule:
+    # 10, 12, 14 y 16 hs Argentina (13, 15, 17 y 19 UTC), de lunes a viernes
+    - cron: "0 13,15,17,19 * * 1-5"
+    # 18:10 hs (10 minutos después del RSI, para que no se pisen)
+    - cron: "10 21 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-web
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar cotizaciones
+        run: python scripts/update_dolar.py
+      - name: Publicar cambios
+        run: |
+          git config user.name "ETB bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dolar/data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Dólar $(TZ=America/Argentina/Buenos_Aires date +'%d/%m/%Y %H:%M')"
+          git pull --rebase
+          git push
