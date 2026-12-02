@@ -691,6 +691,17 @@ footer{
   .consultorio-strip{grid-template-columns:1fr;padding:30px;}
 }
 </style>
+<style>
+/* Accesos a las secciones de mercado */
+.nav-links a.nav-tool{color:var(--cyan);}
+.nav-links a.nav-tool:hover{color:var(--white);}
+@media(max-width:900px){
+  .nav-links{display:flex;gap:2px;}
+  .nav-links a[href^="#"]{display:none;}
+  .nav-links a.nav-tool{padding:6px 9px;font-size:12px;}
+}
+@media(max-width:480px){.nav-name span{display:none;}.nav-name b{font-size:16px;}}
+</style>
 </head>
 <body>
 <div class="bg-orbs">
@@ -714,7 +725,9 @@ footer{
     <a href="#servicios">Servicios</a>
     <a href="#sobre-mi">Sobre Mí</a>
     <a href="#medios">En Medios</a>
-    <a href="/reporte/">Reporte diario</a>
+    <a href="/reporte/" class="nav-tool">Reporte diario</a>
+    <a href="/dolar/" class="nav-tool">Dólar</a>
+    <a href="/rsi/" class="nav-tool">RSI Panel Líder</a>
     <a href="#contacto" class="nav-cta">Contactarme</a>
   </div>
 </nav>
@@ -1052,6 +1065,8 @@ footer{
       <a href="#sobre-mi">Sobre Alejandro</a>
       <a href="#medios">En medios</a>
       <a href="/reporte/">Reporte diario</a>
+      <a href="/dolar/">Dólar</a>
+      <a href="/rsi/">RSI Panel Líder</a>
       <a href="#contacto">Contacto</a>
       <a href="https://www.perfil.com" target="_blank">Columna Canal E</a>
     </div>
