@@ -698,7 +698,8 @@ footer{
 @media(max-width:900px){
   .nav-links{display:flex;gap:2px;}
   .nav-links a[href^="#"]{display:none;}
-  .nav-links a.nav-tool{padding:6px 9px;font-size:12px;}
+  .nav-links a.nav-tool{padding:6px 9px;font-size:12px;white-space:nowrap;}
+  .nav-links a .lg{display:none;}
 }
 @media(max-width:480px){.nav-name span{display:none;}.nav-name b{font-size:16px;}}
 </style>
@@ -725,9 +726,9 @@ footer{
     <a href="#servicios">Servicios</a>
     <a href="#sobre-mi">Sobre Mí</a>
     <a href="#medios">En Medios</a>
-    <a href="/reporte/" class="nav-tool">Reporte diario</a>
+    <a href="/reporte/" class="nav-tool">Reporte<span class="lg"> diario</span></a>
     <a href="/dolar/" class="nav-tool">Dólar</a>
-    <a href="/rsi/" class="nav-tool">RSI Panel Líder</a>
+    <a href="/rsi/" class="nav-tool">RSI<span class="lg"> Panel Líder</span></a>
     <a href="#contacto" class="nav-cta">Contactarme</a>
   </div>
 </nav>
