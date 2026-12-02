@@ -1,23 +1,397 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reporte diario | El Tiburón Bursátil</title>
-<meta http-equiv="refresh" content="60">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte ETB 02/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1000px 500px at 80% -10%,rgba(30,111,255,.22),transparent 60%),#03050f;color:#eef4ff;font:17px/1.6 Outfit,system-ui,sans-serif;text-align:center;padding:24px}
-h1{font:400 clamp(40px,6vw,64px)/1 "Bebas Neue",sans-serif;margin:0 0 12px}
-p{color:#b9cbea;max-width:48ch;margin:0 auto 12px}
-a{color:#3d9bff;text-decoration:none}
+/* VOICE: informe de mesa de dinero, directo y profesional, con la identidad ETB
+   IDEA: la pantalla de un terminal de mercado de El Tiburón Bursátil, de noche
+   PICTURE: tablero de cierre con barras viernes vs lunes y la curva del riesgo país
+   COLOUR and TYPE: paleta de tiburonbursatil.com.ar (deep, navy, azul eléctrico, cyan); Bebas Neue + Outfit
+   LAYOUT: cabecera de marca, KPIs, tablero, secciones en tarjetas, estrategia y agenda */
+:root{color-scheme:dark;--deep:#03050f;--navy:#060b22;--b1:#0b1540;--b2:#0e2060;--b3:#1338a0;--accent:#1e6fff;--el:#3d9bff;--cyan:#00d4ff;--green:#00e5a0;--red:#ff4d6d;--gold:#ffd166;--ink:#eef4ff;--muted:#8aa6cc;--line:rgba(61,155,255,.16);--card:rgba(11,21,64,.55)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(30,111,255,.22),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(0,212,255,.08),transparent 60%);z-index:-1}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h1,h2,h3{font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;letter-spacing:.02em;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin-bottom:18px}
+h2 span{color:var(--el)}
+h3{font-size:22px;color:var(--cyan);margin:22px 0 10px}
+p{margin:0 0 12px}
+b,strong{color:#fff;font-weight:600}
+.up{color:var(--green)}.dn{color:var(--red)}.gold{color:var(--gold)}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(3,5,15,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{width:44px;height:44px;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 0 22px rgba(30,111,255,.45)}
+.brand b{display:block;font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.03em}
+.brand small{display:block;color:var(--el);font-size:11px;letter-spacing:.08em}
+.nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto}
+.nav a{flex:none;color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{color:#fff;background:var(--b2);outline:none}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--cyan);border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.lead{font-size:18px;color:#cfdcf2;margin-top:16px;max-width:62ch}
+.note{margin-top:18px;border-left:3px solid var(--gold);background:rgba(255,209,102,.07);padding:12px 16px;border-radius:0 12px 12px 0;font-size:15px;color:#e8e2cc}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi small{display:block;color:var(--muted);font-size:13px}
+.kpi strong{display:block;font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;font-size:clamp(28px,2.7vw,38px);line-height:1.05;letter-spacing:.02em}
+.kpi em{font-style:normal;font-size:13px}
+/* board */
+.board{background:linear-gradient(160deg,var(--b1),var(--navy));border:1px solid var(--line);border-radius:20px;padding:18px clamp(14px,2vw,22px);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);display:flex;flex-direction:column;gap:14px}
+.board header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.board header h3{margin:0;color:#fff}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .f::before{background:var(--red)}.legend .m::before{background:var(--green)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
+.bar .nm{color:#cfdcf2}
+.side{position:relative;height:26px;border-radius:6px;background:rgba(255,255,255,.04)}
+.side.l{display:flex;justify-content:flex-end}
+.side i{display:block;height:100%;border-radius:6px}
+.side.l i{background:linear-gradient(270deg,var(--red),rgba(255,77,109,.55))}
+.side.r i{background:linear-gradient(90deg,var(--green),rgba(0,229,160,.55))}
+.side b{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap}
+.side.l b{left:6px}.side.r b{right:6px}
+.axis{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:12px;color:var(--muted)}
+.axis span:nth-child(2){text-align:right}
+.fig{position:relative;min-height:190px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+/* sections */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin-top:0}
+ul{margin:0;padding-left:1.1em}li{margin:0 0 8px}li::marker{color:var(--el)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--muted);text-align:left;font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px}
+td{padding:10px;border-bottom:1px solid rgba(61,155,255,.08);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:rgba(30,111,255,.10)}
+.scroll{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font-size:13px;border-radius:999px;padding:5px 11px;border:1px solid var(--line);background:rgba(3,5,15,.5);white-space:nowrap}
+.alt{background:linear-gradient(180deg,rgba(11,21,64,.35),rgba(3,5,15,0));border-top:1px solid var(--line)}
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pf{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.pf::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;filter:blur(40px);opacity:.35}
+.pf.c::after{background:var(--green)}.pf.m::after{background:var(--el)}.pf.a::after{background:var(--red)}
+.pf h3{margin:0 0 8px}.pf.c h3{color:var(--green)}.pf.m h3{color:var(--el)}.pf.a h3{color:var(--red)}
+.mix{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:10px 0 12px}
+.agenda{display:grid;gap:10px}
+.ag{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag b{font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;font-size:22px;color:var(--cyan);letter-spacing:.03em;line-height:1.1}
+.disc{font-size:13px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);background:var(--navy)}
+footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+footer p{font-size:13px;color:var(--muted);margin:0;max-width:72ch}
+@media(max-width:900px){.hero .wrap,.grid2,.profiles{grid-template-columns:minmax(0,1fr)}.nav{display:none}}
+@media(max-width:600px){table{font-size:13px}.bar,.axis{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr);gap:2px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.side i{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}.side.l i{transform-origin:right}.side.r i{transform-origin:left}}
+.bar{grid-template-columns:7.5em minmax(0,1fr)}
+.dv{position:relative;height:20px;border-radius:5px;background:rgba(255,255,255,.04)}
+.dv+.dv{margin-top:4px}
+.dv::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.dv i{position:absolute;top:0;bottom:0;border-radius:5px}
+.dv i.p{left:50%;background:linear-gradient(90deg,var(--green),rgba(0,229,160,.5));transform-origin:left}
+.dv i.n{right:50%;background:linear-gradient(270deg,var(--red),rgba(255,77,109,.5));transform-origin:right}
+.dv.w i.p{background:linear-gradient(90deg,var(--el),rgba(61,155,255,.45))}
+.dv b{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap}
+.dv b.r{left:calc(50% + 6px)}.dv b.l{right:calc(50% + 6px)}
+.dv b.r.out{left:auto;right:4px}.dv b.l.out{right:auto;left:4px}
+.legend .d::before{background:var(--green)}.legend .w::before{background:var(--el)}
+@media(prefers-reduced-motion:no-preference){.dv i{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}}
+@media(max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr)}}
+.fut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fu{background:rgba(3,5,15,.55);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.fu small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.fu strong{display:block;font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;font-size:clamp(20px,1.9vw,26px);line-height:1.1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.fu em{font-style:normal;font-size:12px}
+@media(max-width:600px){.fut{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tick{border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(14,32,96,.55),rgba(6,11,34,.7))}
+.tick .wrap{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:10px;align-items:stretch;padding:12px max(5vw,16px)}
+.tick .lb{display:flex;flex-direction:column;justify-content:center;padding-right:6px;font-size:12px;color:var(--muted);line-height:1.3}
+.tick .lb b{font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;font-size:20px;color:var(--cyan);letter-spacing:.04em}
+.tk{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline;background:rgba(3,5,15,.55);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.tk small{color:var(--muted);font-size:12px;grid-column:1/-1}
+.tk strong{font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk em{font-style:normal;font-size:13px;white-space:nowrap}
+.tk i{grid-column:1/-1;font-style:normal;font-size:11.5px;color:var(--muted)}
+@media(max-width:900px){.tick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.tick .lb{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline;justify-content:flex-start}}
+@media(max-width:1100px){.tk{grid-template-columns:minmax(0,1fr)}.tk strong{font-size:22px}}
+.board .kpis{margin-top:0}
+.board .kpi strong{font-size:clamp(22px,2.1vw,30px)}
+.board .kpi{padding:11px 12px}
+.board .kpi small,.board .kpi em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .kpi small{font-size:11.5px}
+.board .kpi em{font-size:11.5px}
+.board .fig{min-height:280px}
+.board .kpi{background:rgba(3,5,15,.55)}
+table.cmp{font-size:13.5px}
+table.cmp th{font-size:12px;padding:6px 7px}
+table.cmp td{padding:7px;white-space:nowrap}
+table.cmp td:first-child{font-weight:500}
+.grid2{align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.mas{grid-column:2/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.ma{display:flex;flex-direction:column;gap:2px;background:rgba(3,5,15,.55);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.ma span{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ma em{font-style:normal;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.mas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.mas{grid-column:1/-1}}
+.mas .ma{padding:7px 7px}.mas .ma span{font-size:12px;text-overflow:clip}.mas .ma em{font-size:12px}
+.upd{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(3,5,15,.5)}
+.upd i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+@media(max-width:900px){.upd{margin-left:auto}}
+@media(max-width:480px){.upd{margin-left:0}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<main>
-<h1>Reporte de mercado ETB</h1>
-<p>Estamos publicando el reporte de hoy. Esta página se actualiza sola en unos minutos.</p>
-<p><a href="/">← Volver a tiburonbursatil.com.ar</a></p>
-</main>
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" alt="ETB"><span><b>El Tiburón Bursátil</b><small>ETB · EDUCACIÓN FINANCIERA</small></span></a>
+  <nav class="nav">
+    <a href="#internacional">Internacional</a><a href="#local">Mercado local</a><a href="#estrategia">Estrategia</a><a href="#agenda">Agenda</a>
+  </nav>
+  <span class="upd"><i></i>Actualizado mié 2/12 · 16:10 hs ARG</span>
+</div></div>
+
+<div class="tick"><div class="wrap">
+  <div class="lb"><b>Mercados</b><span>Mié 2/12 · 13:30–15:00 hs ARG</span></div>
+  <div class="tk"><small>Petróleo WTI · ene-27</small><strong>US$86,82</strong><em class="up">▲ 0,47%</em><i>15:00 hs · Brent US$95,16 (+0,39%)</i></div>
+  <div class="tk"><small>Oro · feb-27</small><strong>US$3.673</strong><em class="up">▲ 1,26%</em><i>13:30 hs · rebota tras el ADP flojo</i></div>
+  <div class="tk"><small>EWZ · Brasil</small><strong>US$32,61</strong><em>s/d hoy</em><i>Cierre 1/12 · preapertura -0,12% · PIB 3T -0,4%</i></div>
+  <div class="tk"><small>Treasury 10 años</small><strong>5,06%</strong><em class="dn">▲ 1 pb</em><i>13:30 hs · sigue arriba del 5%</i></div>
+  <div class="lb"><b>Futuros EE.UU.</b><span>CME dic-26 · 15:00 hs ARG</span></div>
+  <div class="tk"><small>S&amp;P 500</small><strong class="up">+0,28%</strong><em>nivel s/d</em></div>
+  <div class="tk"><small>Nasdaq 100</small><strong class="dn">-0,12%</strong><em>nivel s/d</em></div>
+  <div class="tk"><small>Dow Jones</small><strong class="up">+0,89%</strong><em>nivel s/d</em></div>
+  <div class="tk"><small>Russell 2000</small><strong class="up">+0,67%</strong><em>nivel s/d</em></div>
+  <div class="lb"><b>Más operadas</b><span>EE.UU. · hoy 15:00 hs</span></div>
+  <div class="mas"><div class="ma"><span>Ford</span><em class="dn">▼ 4,67%</em></div><div class="ma"><span>Nvidia</span><em class="dn">▼ 2,62%</em></div><div class="ma"><span>PG&amp;E</span><em class="up">▲ 1,70%</em></div><div class="ma"><span>Intel</span><em class="dn">▼ 2,02%</em></div><div class="ma"><span>Netflix</span><em class="dn">▼ 0,84%</em></div><div class="ma"><span>SpaceX</span><em class="up">▲ 1,07%</em></div><div class="ma"><span>SanDisk</span><em class="dn">▼ 4,62%</em></div><div class="ma"><span>Amazon</span><em>= 0,00%</em></div></div>
+</div></div>
+
+<section class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <span class="kicker"><i></i>Reporte de mercado · Miércoles 02/12/2026 · 16:10 hs (rueda en curso)</span>
+    <h1>Milei promete "no voy a defaultear", pero los bancos hunden al Merval y el riesgo país vuelve a rozar los 1.000 pb</h1>
+    <p class="lead">A las 15:30 el MSCI Merval cedía 1,8% a 82.398 puntos, con los bancos otra vez a la cabeza de las bajas, y el riesgo país subía a ~995 pb desde 969. Los bonos, en cambio, rebotan tras el anuncio de un programa del BID por US$6.000 M para 2027: los Bonares ganan hasta 1,7% y el AL30 sube 0,5% (último AL30D: US$49,21 al cierre del martes). En Wall Street sigue la rotación: el Dow sube casi 1% y el Nasdaq retrocede por los chips.</p>
+    <div class="note"><b>Datos en curso:</b> Merval, bonos y riesgo país, a las 15:30; dólares, al cierre del mayorista (15:00) y MEP/CCL a las 15:30. El mercado local cierra a las 17:00 y Wall Street a las 18:00. El martes 8/12 es feriado en Argentina.</div>
+  </div>
+
+  <div class="board" aria-label="Tablero">
+    <div class="kpis">
+      <div class="kpi"><small>Riesgo país 2/12 15:30</small><strong>~995 pb</strong><em class="dn">▲ ~26 pb · +2,7%</em></div>
+      <div class="kpi"><small>Oficial BNA 2/12</small><strong>$1.645</strong><em class="dn">▲ $5 · récord</em></div>
+      <div class="kpi"><small>Blue 2/12</small><strong>$1.665</strong><em>= sin cambios</em></div>
+      <div class="kpi"><small>Mayorista 2/12</small><strong>$1.615</strong><em class="up">▼ $2 · -0,12%</em></div>
+      <div class="kpi"><small>MEP 2/12</small><strong>$1.653</strong><em class="up">▼ 0,21% · brecha 2,4%</em></div>
+      <div class="kpi"><small>CCL 2/12</small><strong>$1.746</strong><em class="up">▼ 0,48% · brecha 8,1%</em></div>
+    </div>
+    <header style="margin-top:6px"><h3>Riesgo país (pb)</h3><span class="legend">EMBI JP Morgan · 4 cierres + hoy 15:30</span></header>
+    <div class="fig"><svg id="rp" role="img" aria-label="Riesgo país: 1.067, 960, 985 y 969 puntos de cierre, y ~995 en la rueda de hoy"></svg></div>
+  </div>
+</div></section>
+
+<section class="band" id="internacional"><div class="wrap">
+  <h2>Resumen <span>internacional</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Índices de Wall Street</h3>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Índice</th><th class="n">Mar 1</th><th class="n">Mié 2</th><th class="n">Último</th><th class="n">Semana</th><th class="n">Anual</th></tr></thead>
+        <tbody>
+          <tr><td>S&amp;P 500</td><td class="n up">+0,81%</td><td class="n up">+0,01%</td><td class="n">7.405</td><td class="n up">~+1,4%</td><td class="n up">~+8,2%</td></tr>
+          <tr><td>Nasdaq</td><td class="n up">+1,31%</td><td class="n dn">-0,71%</td><td class="n">24.624</td><td class="n up">~+1,9%</td><td class="n up">~+5,9%</td></tr>
+          <tr><td>Dow Jones</td><td class="n up">+0,22%</td><td class="n up">+0,83%</td><td class="n">51.356</td><td class="n up">~+1,1%</td><td class="n up">~+6,9%</td></tr>
+          <tr><td>Russell 2000</td><td class="n up">+0,55%</td><td class="n up">~+0,7%</td><td class="n">s/d</td><td class="n up">~+1,3%</td><td class="n up">~+12%</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Miércoles: S&amp;P 500, Nasdaq y Dow a las 13:31 hs ARG (Motley Fool); Russell 2000 estimado por su futuro a las 15:00. "Semana" = lo que va de la semana; anual estimado contra el cierre de 2025.</p>
+      <p><b>Hoy:</b> rotación de tecnología a defensivos. Salud (+2%), energía y servicios públicos lideran; tecnología cae ~1,6%. Nvidia pierde ~3% por el escrutinio sobre las exportaciones de chips a China, con Jensen Huang ante el Congreso; MongoDB se desploma ~16% pese a superar lo esperado y Macy's cae ~13% por su guía. Ford, la más operada, baja ~5% tras un llamado a revisión de más de 704.000 vehículos. Eli Lilly sube ~3% tras mejorar su guía anual. El empleo privado (ADP) sumó solo 76.000 puestos en noviembre.</p>
+      <p><b>Futuros (15:00 hs):</b> mejoran respecto del mediodía. Dow <span class="up">+0,89%</span>, Russell 2000 <span class="up">+0,67%</span>, S&amp;P 500 <span class="up">+0,28%</span> y Nasdaq 100 <span class="dn">-0,12%</span>, que llegó a caer ~1% cerca de las 12:30. El Dow va por su séptima suba seguida.</p>
+    </div>
+    <div class="card">
+      <h3>Tasas y Fed</h3>
+      <ul>
+        <li><b>Treasury 10Y:</b> ~<b>5,06%</b>, apenas arriba del cierre del martes (~5,05%). Se sostiene sobre el 5% a la espera del empleo del viernes; arriba de 5,10% la presión sobre tecnología podría crecer.</li>
+        <li><b>Treasury 2Y:</b> ~4,84% al cierre del martes (+8 pb); sin dato confiable de hoy.</li>
+        <li><b>Fed:</b> el mercado descuenta ~90–95% de probabilidad de una suba de 25 pb el 9 de diciembre y mira señales de más subas en 2027. El ADP flojo no cambió esa lectura; el informe de empleo del viernes 4/12 es el último dato fuerte.</li>
+      </ul>
+      <h3>Commodities y divisas</h3>
+      <ul>
+        <li><b>Petróleo:</b> WTI US$86,82 (+0,47%) y Brent US$95,16 (+0,39%) a las 15:00, consolidando el salto del martes por los ataques en Medio Oriente y el riesgo sobre el estrecho de Ormuz.</li>
+        <li><b>Oro:</b> rebota 1,26% a US$3.673 y la plata sube más de 3%, ayudados por el ADP débil.</li>
+        <li><b>Dólar global:</b> DXY +0,11%, cerca de máximos de 21 meses.</li>
+        <li><b>Brasil:</b> el PIB del tercer trimestre cayó 0,4% trimestral, la primera baja desde 2021. El Ibovespa había cerrado el martes en 174.631 (-2,08%) y hoy opera en baja, debajo de los 174.000. No hay dato intradiario confiable del EWZ; su último cierre fue US$32,61.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="local"><div class="wrap">
+  <h2>Mercado <span>local argentino</span></h2>
+  <div class="grid2">
+    <div class="col">
+    <div class="card">
+      <h3>Acciones y ADRs</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>MSCI Merval</th><th class="n">Cierre / último</th><th class="n">Var.</th></tr></thead>
+        <tbody>
+          <tr><td>Vie 27/11</td><td class="n">83.987</td><td class="n dn">-0,4%</td></tr>
+          <tr><td>Lun 30/11</td><td class="n">85.708</td><td class="n up">+2,2%</td></tr>
+          <tr><td>Mar 1/12</td><td class="n">83.941</td><td class="n dn">-2,1%</td></tr>
+          <tr class="hl"><td>Mié 2/12 · 15:30</td><td class="n"><b>82.398</b></td><td class="n dn">-1,8%</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">Segunda rueda de castigo a los bancos, que acumulan caídas de hasta 8% en diciembre. En el panel líder bajan Comercial del Plata (-4,7%), Galicia (-4,1%), BBVA (-3,9%), Macro (-3,5%) y Cresud (-3,2%); YPF cede 1,2%. Suben TGN (+5,4%), Telecom (+1,8%), Loma Negra (+1,3%) y Aluar (+1%). Medido en dólares, el Merval baja 1,5% a US$47.</p>
+      <p style="margin:12px 0 4px;color:var(--muted);font-size:14px">ADRs en Nueva York · hoy 15:30</p>
+      <div class="chips">
+        <span class="chip up">TEO +2,1%</span><span class="chip up">LOMA +1,4%</span><span class="chip dn">YPF -0,3%</span><span class="chip dn">MELI -0,7%</span><span class="chip dn">BBAR -2,5%</span><span class="chip dn">SUPV -3,3%</span><span class="chip dn">GGAL -3,4%</span><span class="chip dn">BMA -3,5%</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Curva en pesos</h3>
+      <ul>
+        <li><b>Tasas de referencia:</b> la TAMAR subió a <b>23,88%</b> y la BADLAR a <b>22,13%</b> (dato del martes).</li>
+        <li><b>Hoy:</b> las tasas cortas en pesos se mantienen relativamente estables; sin dato verificable de caución ni de la curva CER/dual en la rueda.</li>
+        <li><b>Última licitación (26/11):</b> rollover de 104,87%; la LECAP a febrero de 2027 convalidó 2,2% TEM (29,84% TIREA).</li>
+      </ul>
+      <h3>Obligaciones Negociables</h3>
+      <p>Sin novedades puntuales de ONs de YPF, Pampa, Vista o Telecom. El programa del BID (US$6.000 M para 2027, de los cuales ~US$4.000 M con garantía soberana para Nación y provincias, y el resto para el sector privado) mejora el horizonte de financiamiento. Con el soberano cerca de 1.000 pb, las ONs hard dollar de primera línea siguen siendo la opción más defensiva en dólares.</p>
+    </div>
+    </div>
+    <div class="col">
+    <div class="card">
+      <h3>Soberanos en dólares</h3>
+      <ul>
+        <li><b>Hoy (15:30):</b> rebote tras el anuncio del BID. Globales: GD29 +2,12% (TIR ~17,2%), GD46 +1,42%, GD41 +0,97%, GD30 +0,88%, GD35 +0,75% y GD38 +0,37%. Bonares: AL41 +1,01%, AL35 +0,92%, AL30 +0,54% y AL29 +0,07%. Promedio de la deuda en dólares: +0,76%.</li>
+        <li><b>TIR (lunes 30/11):</b> AL30 ~17,2%–18,3%, GD30 ~14,5% y GD35 ~13,3%.</li>
+        <li><b>AL30D:</b> último cierre <b>US$49,21</b> (martes, -0,08%; TIR ~18,4%); hoy el AL30 sube 0,54% en la rueda. Contra US$67,50 del cierre de 2025, pierde <span class="dn">-27,1%</span> en precio en el año; sumando los pagos de enero y julio (US$16,57), el retorno total es de <span class="dn">~-2,5%</span>.</li>
+      </ul>
+      <p>La suba de los bonos con el riesgo país en alza no es contradictoria: el EMBI también refleja el rendimiento del Treasury, que sigue arriba del 5%, y las fuentes difieren en la hora del dato.</p>
+      <h3>Riesgo país</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Fecha</th><th class="n">Nivel</th><th>Comentario</th></tr></thead>
+        <tbody>
+          <tr><td>Mié 25/11</td><td class="n">1.067 pb</td><td>Máx. intradía: 1.131–1.139</td></tr>
+          <tr><td>Vie 27/11</td><td class="n">960 pb</td><td class="up">-107 pb (-10%)</td></tr>
+          <tr><td>Lun 30/11</td><td class="n">985 pb</td><td class="dn">+25 pb · mín. intradía 904</td></tr>
+          <tr><td>Mar 1/12</td><td class="n">969 pb</td><td class="up">-16 pb · máx. intradía 1.022</td></tr>
+          <tr class="hl"><td>Mié 2/12 · 15:30</td><td class="n"><b>~995 pb</b></td><td class="dn">~+26 pb (+2,7%) en la rueda</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px">Pasó de ~980 pb al mediodía a ~995 pb a media tarde. Las fuentes difieren sobre el cierre del martes (969–980 pb).</p>
+    </div>
+    <div class="card">
+      <h3>Mercado cambiario · miércoles 2/12</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Referencia</th><th class="n">Precio</th><th>Comentario</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Mayorista</b></td><td class="n"><b>$1.615</b></td><td class="up">-$2 (-0,12%), tras el máximo del martes; año: +10,8%</td></tr>
+          <tr><td>Oficial BNA</td><td class="n">$1.645</td><td class="dn">Venta, +$5; nuevo récord nominal</td></tr>
+          <tr><td>MEP</td><td class="n">$1.653</td><td class="up">-0,21% (15:30); brecha 2,4%</td></tr>
+          <tr><td>CCL</td><td class="n">$1.746</td><td class="up">-0,48% (15:30); brecha 8,1%</td></tr>
+          <tr><td>Blue</td><td class="n">$1.665</td><td>Sin cambios en la city; brecha ~1,2% con el BNA</td></tr>
+        </tbody>
+      </table></div>
+      <ul style="margin-top:12px">
+        <li><b>Volumen:</b> US$662,8 M en el contado y US$1.765 M en futuros.</li>
+        <li><b>Techo de la banda:</b> $1.991,91, ~23,3% arriba del mayorista.</li>
+        <li><b>BCRA:</b> no compró divisas el martes; el dato de hoy se conoce después del cierre. En noviembre compró ~US$517–527 M, el segundo menor monto del año.</li>
+        <li><b>Reservas brutas:</b> US$49.373 M al martes (+US$1.937 M, por movimientos de inicio de mes).</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="estrategia"><div class="wrap">
+  <h2>Conclusiones <span>y estrategia</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Diagnóstico</h3>
+      <p>La rueda muestra dos mercados. La deuda reacciona bien al BID y al "no voy a defaultear" de Milei en la ronda del RIGI: los bonos suben hasta 2%. Las acciones, en cambio, siguen castigadas, con los bancos en el centro de las ventas por segunda rueda. El riesgo país vuelve a acercarse a 1.000 pb, presionado también por un Treasury firme arriba del 5%.</p>
+      <p>En el frente cambiario, el mayorista se tomó un respiro ($1.615) y los financieros bajan, pero el BNA marca otro récord y el BCRA sigue sin comprar. Afuera, Wall Street rota de la tecnología a defensivos a una semana de una Fed que se espera dura: un entorno poco amigable para los emergentes.</p>
+    </div>
+    <div class="card">
+      <h3>Perspectiva técnica</h3>
+      <ul>
+        <li><b>Riesgo país / AL30–GD30:</b> el rango de corto plazo sigue entre 904 pb (mínimo del 30/11) y 1.022 pb (máximo del 1/12). Un cierre arriba de 1.000 reactivaría la presión; volver debajo de 960 abriría un test de 900.</li>
+        <li><b>Merval:</b> perforó el soporte de 83.000–84.000 y se acerca a la zona de 80.000–82.000. Para recuperar tono necesita volver arriba de 84.000 con volumen.</li>
+        <li><b>Wall Street:</b> el S&amp;P 500 se sostiene en 7.400 pese a la baja de los chips. 7.350 es el primer soporte; el Dow busca su séptima suba seguida.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Asignación por perfil</h3>
+  <div class="profiles">
+    <div class="pf c"><h3>Conservador</h3>
+      <div class="mix"><i style="width:55%;background:var(--green)"></i><i style="width:25%;background:var(--cyan)"></i><i style="width:20%;background:var(--el)"></i></div>
+      <p>Tasa fija corta en pesos (LECAPs y Money Market), con la TAMAR en ~24% como referencia, una porción en dollar linked como cobertura con el BNA en récord, y ONs hard dollar de primera línea (YPF, Vista, Pampa) en lugar de soberanos.</p></div>
+    <div class="pf m"><h3>Moderado</h3>
+      <div class="mix"><i style="width:45%;background:var(--el)"></i><i style="width:25%;background:var(--accent)"></i><i style="width:12%;background:var(--cyan)"></i><i style="width:18%;background:var(--gold)"></i></div>
+      <p>40–45% ONs corporativas de primera línea · 20–25% soberanos tramo corto (AL30/GD30), aprovechando el rebote con el BID · 10–15% dollar linked · 15–20% CEDEARs de calidad, con sesgo a salud y energía mientras dure la rotación.</p></div>
+    <div class="pf a"><h3>Agresivo</h3>
+      <div class="mix"><i style="width:55%;background:var(--red)"></i><i style="width:45%;background:var(--gold)"></i></div>
+      <p>Energéticas e infraestructura con flujo propio (YPF, TGN) antes que bancos, que todavía no muestran piso. Soberanos largos (GD35/GD41/GD46) en escalones solo si el riesgo país cierra debajo de 1.000 pb, con stops debajo de los mínimos del 25/11. No perseguir semiconductores hasta ver el empleo del viernes.</p></div>
+  </div>
+  <p class="disc">Contenido informativo y educativo; no constituye una recomendación de inversión personalizada.</p>
+</div></section>
+
+<section class="band alt" id="agenda"><div class="wrap">
+  <h2>Agenda <span>a monitorear</span></h2>
+  <div class="agenda">
+    <div class="ag"><b>Hoy · mié 2/12</b><span>Cierre local a las 17:00 y de Wall Street a las 18:00. Después del cierre, el dato de compras del BCRA y reservas. Balances de tecnológicas tras la rueda.</span></div>
+    <div class="ag"><b>Jue 3/12</b><span>La Comisión de Presupuesto del Senado abre el debate del Presupuesto 2027 (12 hs); el oficialismo busca firmar dictamen ese día. En EE.UU., ISM de servicios.</span></div>
+    <div class="ag"><b>Vie 4/12</b><span>Informe de empleo de noviembre en EE.UU., el último dato fuerte antes de la Fed.</span></div>
+    <div class="ag"><b>Mar 8/12</b><span>Feriado en Argentina (mercado local cerrado). En EE.UU. arranca la reunión de la Fed.</span></div>
+    <div class="ag"><b>Mié 9/12</b><span>Decisión de la Fed, con una suba de 25 pb descontada en ~90–95%. También decide el Copom en Brasil, ahora con un PIB en contracción.</span></div>
+    <div class="ag"><b>Senado · 17/12</b><span>Sesión prevista para votar el Presupuesto 2027, que llegó de Diputados con 136 votos a favor, 112 en contra y 3 abstenciones. El foco: los fondos para universidades y un posible veto parcial.</span></div>
+    <div class="ag"><b>Argentina</b><span>Compras del BCRA y reservas en diciembre; armado del pago de enero (~US$4.400 M), detalle del programa del BID y acuerdo comercial con EE.UU. en el Senado.</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" alt="ETB"><span><b>El Tiburón Bursátil</b><small>tiburonbursatil.com.ar</small></span></a>
+  <p>Fuentes: Infobae, C5N, DolarHoy, Ámbito, El Cronista, Noticias Argentinas, TotalNews, Motley Fool, 24/7 Wall St., Squawk News, Kitco, Yahoo Finance/Zacks, InfoMoney y Exame. Algunos datos varían entre fuentes; se muestran rangos o "~" cuando corresponde. Actualizado el miércoles 02/12/2026, 16:10 hs.</p>
+</div></footer>
+
+<script>
+{
+  const pts=[["25/11",1067],["27/11",960],["30/11",985],["1/12",969],["2/12*",995]];
+  const s=document.getElementById("rp");
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const pl=16,pr=16,pt=30,pb=26,lo=920,hi=1100;
+    const x=i=>pl+i*(W-pl-pr)/(pts.length-1), y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+    const line=pts.map((p,i)=>`${i?"L":"M"}${x(i)},${y(p[1])}`).join("");
+    const area=line+`L${x(pts.length-1)},${H-pb}L${x(0)},${H-pb}Z`;
+    const y1k=y(1000);
+    s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d" stop-opacity=".35"/><stop offset="1" stop-color="#ff4d6d" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${pl}" x2="${W-pr}" y1="${y1k}" y2="${y1k}" stroke="#ffd166" stroke-dasharray="4 5" stroke-opacity=".6"/>
+    <text x="${pl}" y="${y1k-6}" fill="#ffd166" font-size="11">1.000 pb</text>
+    <path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#ff4d6d" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map((p,i)=>{const a=i===0?"start":i===pts.length-1?"end":"middle";return `<circle cx="${x(i)}" cy="${y(p[1])}" r="4.5" fill="#03050f" stroke="${i===pts.length-1?(p[1]>pts[i-1][1]?"#ff4d6d":"#00e5a0"):"#ff4d6d"}" stroke-width="2.5"/>
+      <text x="${x(i)}" y="${y(p[1])-10}" text-anchor="${a}" fill="#eef4ff" font-size="13" font-weight="600">${p[1].toLocaleString("es-AR")}</text>
+      <text x="${x(i)}" y="${H-6}" text-anchor="${a}" fill="#8aa6cc" font-size="11">${p[0]}</text>`}).join("")}`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+<p style="text-align:center;margin:24px 0 40px;font:15px Outfit,sans-serif"><a href="/" style="color:#3d9bff;text-decoration:none">← Volver a tiburonbursatil.com.ar</a></p>
 </body>
 </html>
