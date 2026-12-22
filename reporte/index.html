@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reporte ETB 07/12</title>
+<title>Reporte ETB 22/12</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: informe de mesa de dinero, directo y profesional, con la identidad ETB
    IDEA: la pantalla de un terminal de mercado de El Tiburón Bursátil, de noche
-   PICTURE: tablero de cierre con barras viernes vs lunes y la curva del riesgo país
+   PICTURE: tablero con KPIs y la curva del riesgo país
    COLOUR and TYPE: paleta de tiburonbursatil.com.ar (deep, navy, azul eléctrico, cyan); Bebas Neue + Outfit
    LAYOUT: cabecera de marca, KPIs, tablero, secciones en tarjetas, estrategia y agenda */
 :root{color-scheme:dark;--deep:#03050f;--navy:#060b22;--b1:#0b1540;--b2:#0e2060;--b3:#1338a0;--accent:#1e6fff;--el:#3d9bff;--cyan:#00d4ff;--green:#00e5a0;--red:#ff4d6d;--gold:#ffd166;--ink:#eef4ff;--muted:#8aa6cc;--line:rgba(61,155,255,.16);--card:rgba(11,21,64,.55)}
@@ -160,52 +160,59 @@ table.cmp td:first-child{font-weight:500}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
+
+
 <body>
+
+
 
 <div class="top"><div class="wrap">
   <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" alt="ETB"><span><b>El Tiburón Bursátil</b><small>ETB · EDUCACIÓN FINANCIERA</small></span></a>
   <nav class="nav">
     <a href="#internacional">Internacional</a><a href="#local">Mercado local</a><a href="#estrategia">Estrategia</a><a href="#agenda">Agenda</a>
   </nav>
-  <span class="upd"><i></i>Actualizado lun 7/12 · 12:10 hs ARG · rueda en curso</span>
+  <span class="upd"><i></i>Actualizado mar 22/12 · 08:10 hs ARG · preapertura</span>
 </div></div>
+
+
 
 <div class="tick"><div class="wrap">
   <div class="lb"><b>Mercados</b></div>
-  <div class="tk"><small>Merval</small><strong class="up">+0,30%</strong></div>
-  <div class="tk"><small>EWZ · Brasil</small><strong class="up">+1,14%</strong></div>
-  <div class="tk"><small>Petróleo WTI</small><strong class="dn">-0,42%</strong></div>
-  <div class="tk"><small>Oro</small><strong class="up">+0,62%</strong></div>
-  <div class="tk"><small>Treasury 10 años</small><strong class="up">5,02%</strong></div>
+  <div class="tk"><small>Merval</small><strong class="up">+2,40%</strong></div>
+  <div class="tk"><small>EWZ · Brasil</small><strong class="up">~+1,5%</strong></div>
+  <div class="tk"><small>Petróleo WTI</small><strong class="up">+1,32%</strong></div>
+  <div class="tk"><small>Oro</small><strong class="dn">-0,81%</strong></div>
+  <div class="tk"><small>Treasury 10 años</small><strong class="dn">5,01%</strong></div>
   <div class="lb"><b>Futuros EE.UU.</b></div>
-  <div class="tk"><small>S&amp;P 500</small><strong class="dn">-0,48%</strong></div>
-  <div class="tk"><small>Nasdaq 100</small><strong class="dn">-1,24%</strong></div>
-  <div class="tk"><small>Dow Jones</small><strong>0,00%</strong></div>
-  <div class="tk"><small>Russell 2000</small><strong class="dn">-0,31%</strong></div>
-  <div class="tk"><small>VIX</small><strong class="dn">+4,38%</strong></div>
+  <div class="tk"><small>S&amp;P 500</small><strong class="dn">-0,32%</strong></div>
+  <div class="tk"><small>Nasdaq 100</small><strong class="dn">-1,12%</strong></div>
+  <div class="tk"><small>Dow Jones</small><strong class="up">+0,16%</strong></div>
+  <div class="tk"><small>Russell 2000</small><strong class="dn">-0,14%</strong></div>
+  <div class="tk"><small>VIX</small><strong class="dn">+4,18%</strong></div>
   <div class="lb"><b>Mayor capitalización</b></div>
-  <div class="mas"><div class="ma"><span>Apple</span><em class="up">▲ 0,86%</em></div><div class="ma"><span>Alphabet</span><em class="up">▲ 1,47%</em></div><div class="ma"><span>Microsoft</span><em class="up">▲ 0,93%</em></div><div class="ma"><span>Nvidia</span><em class="dn">▼ 5,76%</em></div><div class="ma"><span>Amazon</span><em class="up">▲ 0,43%</em></div><div class="ma"><span>SpaceX</span><em class="up">▲ 0,05%</em></div><div class="ma"><span>Meta</span><em class="up">▲ 3,33%</em></div><div class="ma"><span>Anthropic</span><em class="dn">▼ 5,88%</em></div></div>
+  <div class="mas"><div class="ma"><span>Apple</span><em class="up">▲ 1,3%</em></div><div class="ma"><span>Alphabet</span><em class="up">▲ 2,6%</em></div><div class="ma"><span>Microsoft</span><em class="up">▲ 1,5%</em></div><div class="ma"><span>Nvidia</span><em class="up">▲ 0,2%</em></div><div class="ma"><span>Amazon</span><em class="up">▲ 2,0%</em></div><div class="ma"><span>SpaceX</span><em class="dn">▼ 1,5%</em></div><div class="ma"><span>Anthropic</span><em class="dn">▼ 4,2%</em></div><div class="ma"><span>Broadcom</span><em class="up">▲ 2,4%</em></div></div></div>
 </div></div>
 
 <section class="band hero" id="inicio"><div class="wrap">
   <div>
-    <span class="kicker"><i></i>Reporte de mercado · Lunes 07/12/2026 · 12:10 hs (rueda en curso)</span>
-    <h1>Tesla (-12%) y Nvidia (-6%) hunden al Nasdaq y el riesgo país rebota a ~937 pb en un lunes sin liquidación local</h1>
-    <p class="lead">En una rueda local de bajo volumen, el <b>Merval</b> sube <span class="up">+0,3%</span>, a <b>83.574</b> puntos (11:13 hs), y el <b>AL30D</b> tiene como referencia el cierre del viernes en <b>US$50,88</b> (<span class="up">+1,4%</span>). Con Wall Street abierto, el riesgo país devuelve parte de la baja del viernes y sube a <b>~937 pb</b> (<span class="dn">+1,5%</span>), mientras el castigo a la tecnología —Tesla por el fin de la fusión con SpaceX y Nvidia por su 10-Q demorado— arrastra al Nasdaq.</p>
-    <div class="note"><b>Calendario:</b> hoy, lunes 7, es día no laborable con fines turísticos: BYMA opera <b>con negociación y sin liquidación</b> (lo operado liquida el miércoles 9) y los bancos están cerrados, por lo que el dólar oficial, el mayorista y las cotizaciones locales de referencia son las del viernes 4/12. Mañana, martes 8, es feriado nacional, sin actividad bursátil ni bancaria. Wall Street opera normal; los Globales y ADRs cotizan en Nueva York.</div>
+    <span class="kicker"><i></i>Reporte de mercado · Martes 22/12/2026 · preapertura 08:10 hs</span>
+    <h1>Los chips enfrían los futuros y el mercado local llega con el riesgo país en 785 pb al “supermartes” del Congreso</h1>
+    <p class="lead">El lunes cerró mejor de lo que se veía: el <b>riesgo país</b> terminó en <b>785 pb</b> (<span class="up">-20 pb</span>, su menor nivel desde fines de octubre), el <b>S&amp;P Merval</b> en <b>95.351</b> puntos (<span class="up">+2,40%</span>) y el <b>AL30D</b> en <b>US$52,94</b> (<span class="up">+1,22%</span>). Esta mañana, en cambio, los futuros del Nasdaq 100 caen <span class="dn">~1,1%</span> con Nvidia <span class="dn">-4%/-5%</span> antes de la apertura por el avance de la ley que limita la venta de chips de IA a China; la rueda local abre a las 11 con Diputados tratando el Presupuesto 2027 desde las 15.</p>
+    <div class="note"><b>Datos:</b> ambos mercados operan hoy con normalidad. Argentina y Wall Street: cierres oficiales del lunes 21/12 (Rava, Infobae, AP). Los cierres de Rava corrigen los valores provisorios del reporte de anoche (riesgo país 785 pb y no 791; Merval +2,40% y no +2,50%). Futuros, VIX, commodities y Treasury: lo último disponible a las ~08:10 hs ARG (Investing.com, Yahoo Finance, TipRanks).</div>
   </div>
 
   <div class="board" aria-label="Tablero">
     <div class="kpis">
-      <div class="kpi"><small>Riesgo país 7/12 12 hs</small><strong>~937 pb</strong><em class="dn">▲ 14 pb · +1,5%</em></div>
-      <div class="kpi"><small>Oficial BNA 4/12</small><strong>$1.645</strong><em>sin cambios</em></div>
-      <div class="kpi"><small>Blue 4/12</small><strong>$1.660</strong><em class="up">▼ $5 · -0,3%</em></div>
-      <div class="kpi"><small>Mayorista 4/12</small><strong>$1.621</strong><em class="dn">▲ ~$2 · +0,1%</em></div>
-      <div class="kpi"><small>MEP 4/12</small><strong>~$1.658</strong><em>brecha ~2,3%</em></div>
-      <div class="kpi"><small>CCL 4/12</small><strong>~$1.755</strong><em>brecha ~8,3%</em></div>
+      <div class="kpi"><small>Riesgo país 21/12</small><strong>785 pb</strong><em class="up">▼ 20 pb (-2,5%)</em></div>
+      <div class="kpi"><small>Oficial BNA 21/12</small><strong>$1.655</strong><em class="dn">▲ $5 (+0,3%)</em></div>
+      <div class="kpi"><small>Blue 21/12</small><strong>$1.705</strong><em class="dn">▲ $15 (+0,9%)</em></div>
+      <div class="kpi"><small>Mayorista 21/12</small><strong>$1.628</strong><em class="dn">▲ $4 (+0,2%)</em></div>
+      <div class="kpi"><small>MEP 21/12</small><strong>$1.673</strong><em class="dn">▲ 0,1% · brecha 2,7%</em></div>
+      <div class="kpi"><small>CCL 21/12</small><strong>$1.763</strong><em class="dn">▲ 0,3% · brecha 8,3%</em></div>
     </div>
-    <header style="margin-top:6px"><h3>Riesgo país (pb)</h3><span class="legend">EMBI JP Morgan · 4 cierres + dato de hoy 12 hs</span></header>
-    <div class="fig"><svg id="rp" role="img" aria-label="Riesgo país: 969, 996, 984 y 923 puntos en los últimos cuatro cierres y alrededor de 937 hoy al mediodía"></svg></div>
+    <header style="margin-top:6px"><h3>Riesgo país (pb)</h3><span class="legend">EMBI JP Morgan · últimos 5 cierres</span></header>
+    <div class="fig"><svg id="rp" role="img" aria-label="Riesgo país: 947 puntos el 15 de diciembre, 877 el 16, 816 el 17, 805 el 18 y 785 el 21 de diciembre"></svg></div>
+    <p style="margin:0;font-size:12px;color:var(--muted)">Cierres del 15 al 21/12 (Rava, Infobae). El lunes 14/12 había cerrado en 971 pb.</p>
   </div>
 </div></section>
 
@@ -215,34 +222,35 @@ table.cmp td:first-child{font-weight:500}
     <div class="card">
       <h3>Índices de Wall Street</h3>
       <div class="scroll"><table class="cmp">
-        <thead><tr><th>Índice</th><th class="n">Vie 4</th><th class="n">Hoy</th><th class="n">Último</th><th class="n">Semana</th><th class="n">Anual</th></tr></thead>
+        <thead><tr><th>Índice</th><th class="n">Vie 18</th><th class="n">Lun 21</th><th class="n">Cierre 21/12</th><th class="n">Semana</th><th class="n">Anual</th></tr></thead>
         <tbody>
-          <tr><td>S&amp;P 500</td><td class="n dn">-1,5%</td><td class="n dn">-0,52%</td><td class="n">7.259,1</td><td class="n dn">-0,5%</td><td class="n up">~+6,0%</td></tr>
-          <tr><td>Nasdaq</td><td class="n dn">-2,4%</td><td class="n dn">-1,10%</td><td class="n">23.920,2</td><td class="n dn">-1,1%</td><td class="n up">~+3,0%</td></tr>
-          <tr><td>Dow Jones</td><td class="n dn">-0,8%</td><td class="n up">+0,09%</td><td class="n">50.808,5</td><td class="n up">+0,1%</td><td class="n up">~+5,7%</td></tr>
-          <tr><td>Russell 2000</td><td class="n dn">-0,2%</td><td class="n dn">-1,15%</td><td class="n">2.740,95</td><td class="n dn">-1,15%</td><td class="n up">~+10,4%</td></tr>
+          <tr><td>S&amp;P 500</td><td class="n up">+1,46%</td><td class="n up">+0,66%</td><td class="n">7.349,16</td><td class="n up">+0,7%</td><td class="n up">+7,4%</td></tr>
+          <tr><td>Nasdaq</td><td class="n up">+1,92%</td><td class="n up">+0,52%</td><td class="n">25.017,28</td><td class="n up">+0,5%</td><td class="n up">+7,6%</td></tr>
+          <tr><td>Dow Jones</td><td class="n up">+1,23%</td><td class="n up">+0,45%</td><td class="n">49.799,83</td><td class="n up">+0,5%</td><td class="n up">+3,6%</td></tr>
+          <tr><td>Russell 2000</td><td class="n up">+0,72%</td><td class="n up">+0,32%</td><td class="n">2.695,66</td><td class="n up">+0,3%</td><td class="n up">+8,6%</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Hoy: apertura de las 9:35 ET (11:35 hs ARG), según Reuters. Viernes 4/12: cierres de AP. Semana y año estimados sumando el movimiento de hoy al acumulado del viernes.</p>
-      <p><b>Lo que pasa en la rueda:</b> el Nasdaq abrió con una baja de 1,1% y el Nasdaq 100 llegó a ceder cerca de 2% en los primeros minutos. <b>Tesla</b> se hunde ~11,7% después de informar que terminó las negociaciones de fusión con <b>SpaceX</b> por diferencias de valuación; las acciones de SpaceX, que llegaron a caer ~4%, se dieron vuelta y operan planas (+0,05%). <b>Nvidia</b> cae ~5,8% por la demora de su 10-Q y el ciberataque a un proveedor de nube coreano que explotó una falla de sus drivers; el golpe se extiende a los chips: Micron -8%, AMD -5,1% y SanDisk -10,4%. <b>Anthropic</b> pierde ~5,9%. Del otro lado, Meta (+3,3%), Shopify (+8,4%), DoorDash (+5,5%) y Cisco (+4,0%) amortiguan, y el Dow se sostiene apenas positivo.</p>
-      <p><b>Futuros y VIX (~10:50–11:00 hs ARG):</b> el último dato de los futuros, previo a la apertura del contado, mostraba S&amp;P 500 <b>-0,48%</b>, Nasdaq 100 <b>-1,24%</b>, Dow <b>0,00%</b> y Russell 2000 <b>-0,31%</b>. El <b>VIX</b> sube <b>4,4%</b>, a <b>22,62</b>, y se mantiene arriba de 20: la cobertura sigue cara a dos días de la Fed.</p>
-      <p><b>Asia y Europa:</b> el Taiex de Taiwán se desplomó ~4–5% por la revisión de los envíos de servidores de Nvidia, y el Nikkei y el Kospi cedieron ~0,4–0,6%. En Europa, el Stoxx 600 opera prácticamente plano. El bitcoin ronda los US$46.600 (+1,3%).</p>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Cierres oficiales (AP). La semana arrancó el lunes, por eso coincide con la variación del día; anual contra el cierre de 2025.</p>
+      <p><b>La rueda anterior:</b> cuarta suba seguida del S&amp;P 500 (+0,66%), que borró parte de las pérdidas de la semana previa. Empujaron Alphabet (<span class="up">+2,6%</span>), Broadcom (<span class="up">+2,4%</span>), Amazon (<span class="up">+2,0%</span>), Microsoft y Apple; del otro lado, Anthropic cedió <span class="dn">-4,2%</span> en su estreno dentro del Nasdaq-100 y SpaceX <span class="dn">-1,5%</span> (AP, Saxo, companiesmarketcap).</p>
+      <p><b>Futuros y VIX:</b> a las ~08:10 hs ARG (Investing.com) los futuros muestran un mercado partido: S&amp;P 500 <b class="dn">-0,32%</b>, Nasdaq 100 <b class="dn">-1,12%</b>, Dow <b class="up">+0,16%</b> y Russell 2000 <b class="dn">-0,14%</b>; el E-mini de marzo del S&amp;P 500 rondaba 7.396 en la madrugada (Yahoo Finance). La presión viene de los semiconductores: Nvidia, Micron y AMD caen ~4%–5% antes de la apertura, después de que el Congreso avanzara con la ley para restringir el acceso de China a chips de IA, que Pekín criticó con dureza en plena negociación comercial; Anthropic baja ~1,5% y Oracle ~2,4%, mientras Intel también cede pese a versiones de grandes compras chinas de sus chips (Yahoo Finance, TipRanks). El <b>VIX</b> sube <b class="dn">+4,18%</b>, a <b>17,71</b> en la sesión extendida (Yahoo Finance), y el futuro de enero opera en 19,53 (<span class="dn">+1,7%</span>; Investing.com).</p>
+      <p style="font-size:13px;color:var(--muted)">Megacaps de la franja, ordenadas por capitalización (companiesmarketcap): variación de la rueda del lunes, contrastada con AP, Infobae, Saxo y TipRanks. Meta (+1,4%) queda noveno en el ranking.</p>
     </div>
     <div class="card">
       <h3>Tasas y Fed</h3>
       <ul>
-        <li><b>Treasury 10Y:</b> <b>5,015%</b>, ~1 pb abajo del cierre del viernes; el 5 años, en 4,84%, y el 30 años, en 5,37%.</li>
-        <li><b>Treasury 2Y:</b> ~4,81% en la preapertura (8:20 ET).</li>
-        <li><b>Fed (8–9/12):</b> el mercado da por hecha una suba de 25 pb el miércoles; la duda es cuántas subas más deja el gráfico de puntos para 2027.</li>
-        <li><b>Contexto:</b> las nóminas de noviembre cayeron en 6.000 puestos y el desempleo quedó en 4,0%. El jueves 10 se publica el CPI de noviembre.</li>
-        <li><b>Otros bancos centrales:</b> el RBA decide el martes, el Banco de Canadá el miércoles y el SNB el jueves.</li>
+        <li><b>Fed:</b> el 9/12 subió la tasa de fondos federales 25 pb, a 4,00%–4,25%, su segunda suba de 2026, y los funcionarios anticipan al menos dos subas más el año próximo (AP).</li>
+        <li><b>Expectativas:</b> CME FedWatch asigna ~83% de probabilidad a otra suba de 25 pb en la reunión del 26–27 de enero y ~59% a una más en marzo (Benzinga, Trading Economics; último dato disponible).</li>
+        <li><b>Treasury 10Y:</b> <b>5,01%</b>, estable esta mañana tras subir ~3–4 pb el lunes (Yahoo Finance, IC Markets, Saxo): sigue en la zona de 5% con el petróleo arriba de US$80.</li>
+        <li><b>Treasury 2Y:</b> <b>~4,86%</b> (último dato disponible, cierre del lunes; Investing.com): pendiente 2–10 años de ~15 pb.</li>
+        <li><b>Hoy:</b> confianza del consumidor de diciembre (Conference Board, se espera ~101,5 contra 103,3) y Fed de Richmond, a las 12 hs ARG. Mañana, PCE de noviembre y PIB final del tercer trimestre.</li>
       </ul>
       <h3>Commodities y divisas</h3>
       <ul>
-        <li><b>Petróleo:</b> el WTI cede 0,4%, a <b>US$82,80</b>, y el Brent, 0,1%, a <b>US$91,51</b>, después de oscilar alrededor de cero toda la mañana.</li>
-        <li><b>Oro:</b> <b>US$3.807</b> la onza (+0,6%), recuperando la baja de la preapertura con la búsqueda de cobertura.</li>
-        <li><b>Dólar global:</b> el DXY cede 0,15%, a <b>104,38</b>; el euro sube a ~US$1,087.</li>
-        <li><b>Emergentes:</b> el EWZ sube 1,14% a US$31,51 (12:50 hs), en un día flojo para Wall Street.</li>
+        <li><b>Petróleo:</b> el WTI sube <span class="up">+1,32%</span>, a <b>US$82,74</b>, y el Brent <span class="up">+1,35%</span>, a <b>US$91,83</b> (TipRanks, 05:44 hs NY). Lo empujan los nuevos ataques a buques en el estrecho de Ormuz —dos tanqueros tocaron minas y otro fue atacado frente a Omán—, compensados en parte por exportaciones sauditas en máximos desde febrero (Saxo, Yahoo Finance).</li>
+        <li><b>Oro:</b> cede <span class="dn">-0,81%</span>, a <b>US$3.606</b> la onza (Yahoo Finance), con el Treasury en 5% y la primera venta de oro del banco central australiano en casi tres décadas, que despertó temor a que otros la imiten (Saxo).</li>
+        <li><b>Dólar global:</b> el DXY bajó ~0,3% el lunes, a la zona de <b>~106</b> (Saxo, TheStreet; último dato disponible).</li>
+        <li><b>Asia y Europa:</b> Asia hace una pausa tras el rebote: Nikkei <span class="dn">-0,4%</span>, Kospi <span class="dn">-1,5%</span>, Shanghai <span class="dn">-0,5%</span> y Hang Seng ~sin cambios (IC Markets). Europa sube con bancos y defensa y la tecnología rezagada: DAX <span class="up">+0,8%</span>, FTSE 100 <span class="up">+0,4%</span> y Euro Stoxx 50 <span class="up">+0,3%</span> (Investing.com, 08:10 hs ARG; Business Recorder).</li>
+        <li><b>Emergentes:</b> el Ibovespa cerró el lunes con <span class="up">+1,41%</span>, en 167.388 puntos, con el real estable en R$5,6565 (BB Investalk). El <b>EWZ</b> se movió en la zona de <b>~US$29,9</b> durante la tarde (CoinGecko) y su CEDEAR ganó <span class="up">+2,31%</span> en pesos (Rava): la suba del ETF en dólares se estima en <span class="up">~+1,5%</span>, en línea con el Ibovespa (dato indicativo).</li>
       </ul>
     </div>
   </div>
@@ -257,75 +265,74 @@ table.cmp td:first-child{font-weight:500}
       <div class="scroll"><table>
         <thead><tr><th>S&amp;P Merval</th><th class="n">Cierre</th><th class="n">Var.</th></tr></thead>
         <tbody>
-          <tr><td>Lun 30/11</td><td class="n">85.708</td><td class="n up">+2,2%</td></tr>
-          <tr><td>Mar 1/12</td><td class="n">83.894</td><td class="n dn">-2,1%</td></tr>
-          <tr><td>Mié 2/12</td><td class="n">83.528</td><td class="n dn">-0,4%</td></tr>
-          <tr><td>Jue 3/12</td><td class="n">81.288</td><td class="n dn">-2,7%</td></tr>
-          <tr><td>Vie 4/12</td><td class="n">83.318</td><td class="n up">+2,5%</td></tr>
-          <tr class="hl"><td>Lun 7/12 · 11:13</td><td class="n"><b>83.574</b></td><td class="n up">+0,30%</td></tr>
+          <tr><td>Mar 15/12</td><td class="n">89.235</td><td class="n up">+2,51%</td></tr>
+          <tr><td>Mié 16/12</td><td class="n">87.880</td><td class="n dn">-1,52%</td></tr>
+          <tr><td>Jue 17/12</td><td class="n">91.019</td><td class="n up">+3,57%</td></tr>
+          <tr><td>Vie 18/12</td><td class="n">93.080</td><td class="n up">+2,26%</td></tr>
+          <tr class="hl"><td>Lun 21/12</td><td class="n"><b>95.351</b></td><td class="n up">+2,40%</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:12px">Datos de Rava. El Merval abrió en el nivel del viernes y avanza 0,3% en una rueda sin liquidación y con bancos cerrados, de muy bajo volumen: la señal del día pesa poco y la referencia válida llega con la vuelta de la liquidación el miércoles. El viernes había cortado tres bajas seguidas, con los bancos al frente: Supervielle (+6,9%) y Macro (+4,8%), junto con Metrogas (+4,8%).</p>
-      <p style="margin:12px 0 4px;color:var(--muted);font-size:14px">ADRs en Nueva York · cierre del viernes 4/12 (sin dato intradiario confiable de hoy)</p>
+      <p style="margin-top:12px">El S&amp;P Merval cerró el lunes en <b>95.351,39</b> puntos (<span class="up">+2,40%</span>; cierre oficial de Rava, 18:26 hs), tras una rueda en "V" con mínimo de 93.193 al mediodía. Infobae informó 95.451 (+2,4%). Es su mejor nivel desde el 28 de octubre y acumula ~+11% en diciembre. En el panel líder se destacaron <b>YPF</b> (<span class="up">+4%</span>) y <b>BBVA</b> (<span class="up">+3,8%</span>), con <b>Edenor</b> e <b>IRSA</b> como las únicas en baja (EFE).</p>
+      <p style="margin:12px 0 4px;color:var(--muted);font-size:14px">ADRs en Nueva York · cierre del lunes (Infobae)</p>
       <div class="chips">
-        <span class="chip up">SUPV +8,8% / +9,7%</span><span class="chip up">LOMA +5,3%</span><span class="chip up">BMA +4,3% / +4,7%</span><span class="chip up">GLOB +4,1%</span><span class="chip up">GGAL +3,7%</span><span class="chip up">YPF +2,6%</span><span class="chip dn">MELI -1,7% / -2,2%</span><span class="chip dn">TEO -1,2%</span>
+        <span class="chip up">Satellogic +8,5%</span><span class="chip up">Supervielle +4,0%</span><span class="chip up">BBVA +3,8%</span><span class="chip up">Pampa +3,2%</span><span class="chip up">YPF +3,0%</span><span class="chip dn">Galicia -0,2%</span>
       </div>
+      <p style="margin-top:12px">YPF cerró en <b>US$37,25</b> en Nueva York. Para hoy, los ADRs podrían sentir el tono flojo de la tecnología en los futuros, aunque el Dow en terreno positivo y el petróleo en suba juegan a favor de energéticas y bancos.</p>
     </div>
     <div class="card">
       <h3>Curva en pesos</h3>
       <ul>
+        <li><b>Última licitación (11/12):</b> rollover de <b>91,28%</b>: $13.590.000 millones adjudicados sobre ofertas por $14.530.000 millones; liberó ~$1.300.000–1.400.000 millones (Forbes, Ámbito).</li>
+        <li><b>Tasas convalidadas:</b> LECAP S16A7 (abr-27) TEM 2,36% y S31G7 (ago-27) TEM 2,60%; BONCER TZXY7 CER + 5,93% y TZXO7 CER + 7,90%; duales TAMAR + 11,84% y + 11,46%; dollar linked D31M7 5,42% y D30N7 7,99% (Forbes Argentina).</li>
+        <li><b>Inflación:</b> el IPC de noviembre dio <b>1,5%</b> (núcleo 1,4%), con 31,9% interanual (INDEC), y la mayorista fue <b>0%</b>: las LECAPs/BONCAPs largas mantienen tasa real positiva.</li>
+        <li><b>Liquidez:</b> la caución a tres días cerró el viernes en <b>19,5%</b> anual, con un promedio ponderado de 22% (Examedia), en plena demanda estacional de pesos por aguinaldo y fiestas.</li>
+        <li><b>Dólar futuro:</b> el contrato de fin de diciembre cotiza en <b>$1.630</b>, apenas $2 sobre el mayorista (Infobae).</li>
         <li><b>Tasas de referencia:</b> TAMAR <b>23,88%</b> y BADLAR <b>22,13%</b> (último dato publicado).</li>
-        <li><b>Caución:</b> con la rueda sin liquidación, las colocaciones de hoy empiezan a correr el miércoles 9; el viernes se armaron a varios días para cubrir el fin de semana largo.</li>
-        <li><b>Jueves 3/12:</b> leves bajas en casi toda la curva: bonos TAMAR -0,3%, tasa fija y CER -0,1%; duales y dollar linked, estables (Cohen).</li>
-        <li><b>Futuros de dólar:</b> el contrato de diciembre cerró el jueves en $1.639 y el de enero en $1.673, con tasas implícitas de ~16,8% y ~21,4% TNA (Perfil).</li>
-        <li><b>Tesoro:</b> compró US$179 M al BCRA con pesos de la licitación de noviembre. <b>Última licitación (26/11):</b> rollover de 104,87%; la LECAP a febrero de 2027 convalidó 2,2% TEM.</li>
       </ul>
       <h3>Obligaciones Negociables</h3>
-      <p>Sin novedades puntuales de ONs de YPF, Pampa, Vista o Telecom. Con el soberano devolviendo parte del rebote y la volatilidad global en alza, las ONs hard dollar de primera línea siguen siendo la opción más defensiva en dólares.</p>
+      <p>Sin novedades puntuales de ONs de YPF, Pampa, Vista o Telecom; Oldelval sale a licitar deuda (Banco Provincia). Con el riesgo país en 785 pb, el diferencial que separaba a los soberanos de las ONs corporativas —que ceden solo 5,8% desde el máximo de julio, contra -18,4% de los soberanos (Adcap)— sigue cerrándose: las ONs quedan como ancla defensiva y los soberanos como la apuesta de compresión.</p>
     </div>
     </div>
     <div class="col">
     <div class="card">
       <h3>Soberanos en dólares</h3>
       <ul>
-        <li><b>Hoy:</b> los Globales cotizan en Nueva York con sesgo bajista, en línea con la suba de ~14 pb del riesgo país; no hay todavía un relevamiento confiable de precios por especie. En BYMA, operatoria sin liquidación.</li>
-        <li><b>Viernes 4/12:</b> subas generalizadas desde el mediodía. Globales: GD35 +3,1% / +3,3%, GD41 +3,2%, GD38 +2,8%, GD29 +2,5%, GD30 +2,2% / +2,3%, GD46 +1,4%. Bonares: AE38 +2,6% / +2,7%, AL35 +2,2%, AL29 +2,2%, AL30 +1,4% / +2,2% (Rava, IOL, Canal 26).</li>
-        <li><b>GD30D (vie 4/12):</b> US$52,94 (+2,2%), con TIR de 13,4% (Rava).</li>
-        <li><b>Electoral:</b> los Bonares 2027 rinden ~3,4% y los 2028, ~20,5%: el mercado pone precio al riesgo de las elecciones de 2027 (Infobae).</li>
-        <li><b>AL30D (vie 4/12):</b> <b>US$50,88</b> (<span class="up">+1,37%</span>), con TIR de <b>15,9%</b> (Rava). Contra US$67,50 del cierre de 2025 pierde <span class="dn">~-24,6%</span> en precio en el año; sumando los pagos de enero y julio (US$16,57), el retorno total es de <b>~-0,1%</b>, prácticamente neutro.</li>
+        <li><b>Lunes:</b> sexta rueda de subas para la curva hard dollar: Bonares y Globales ganaron <span class="up">~0,8%</span> en promedio (Infobae), con alzas de hasta 1,5% (EFE).</li>
+        <li><b>AL30D:</b> cerró en <b>US$52,94</b> (<span class="up">+1,22%</span> contra US$52,30 del viernes; Rava), con una TIR de <b>14,52%</b>. Contra el cierre de 2025 (US$67,50) pierde <span class="dn">-21,6%</span> en precio en el año; sumando los pagos de enero y julio (US$16,57), el retorno total es de <b class="up">~+3,0%</b>.</li>
+        <li><b>Respaldo para enero:</b> el BCRA activó 12.000 millones de renminbi (~US$1.788 M) del swap con China de cara al pago del 9 de enero (Infobae), que se suma al swap con el Tesoro de EE.UU. por US$20.000 M y a los ~US$900 M del FMI.</li>
+        <li><b>Hoy en el Congreso:</b> el Senado sesiona a las 12 hs para tratar el Acuerdo de Comercio e Inversión Recíproca con EE.UU., y Diputados abre el recinto a las 15 hs para darle sanción definitiva al <b>Presupuesto 2027</b> y al Súper RIGI, que volvieron del Senado con cambios (Conclusión).</li>
       </ul>
       <h3>Riesgo país</h3>
       <div class="scroll"><table>
         <thead><tr><th>Fecha</th><th class="n">Nivel</th><th>Comentario</th></tr></thead>
         <tbody>
-          <tr><td>Mar 1/12</td><td class="n">969 pb</td><td class="up">-16 pb</td></tr>
-          <tr><td>Mié 2/12</td><td class="n">996 pb</td><td class="dn">+27 pb (+2,8%)</td></tr>
-          <tr><td>Jue 3/12</td><td class="n">984 pb</td><td class="up">-12 pb · máx. intradía 1.054</td></tr>
-          <tr><td>Vie 4/12</td><td class="n">923 pb</td><td class="up">-61 pb (-6,2%)</td></tr>
-          <tr class="hl"><td>Lun 7/12 · 12 hs</td><td class="n"><b>~937 pb</b></td><td class="dn">+14 pb (+1,5%)</td></tr>
+          <tr><td>Mar 15/12</td><td class="n">947 pb</td><td class="up">-24 pb (-2,5%)</td></tr>
+          <tr><td>Mié 16/12</td><td class="n">877 pb</td><td class="up">-70 pb (-7,4%)</td></tr>
+          <tr><td>Jue 17/12</td><td class="n">816 pb</td><td class="up">-61 pb (-7,0%)</td></tr>
+          <tr><td>Vie 18/12</td><td class="n">805 pb</td><td class="up">-11 pb (-1,3%)</td></tr>
+          <tr class="hl"><td>Lun 21/12</td><td class="n"><b>785 pb</b></td><td class="up">-20 pb (-2,5%)</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:10px">Al mediodía el EMBI de JP Morgan marcaba <b>937 pb</b> (Infocampo, 12:01 hs), arriba de 930 según MDZ: una corrección parcial después de la caída de 61 pb del viernes, que lo había llevado al mínimo en dos semanas. El movimiento acompaña el tono defensivo global más que una novedad local; el telón de fondo sigue siendo el financiamiento del vencimiento del 9 de enero (~US$4.300 M), con la revisión del FMI, el BID y el swap con China. Mañana, con feriado local, la referencia será solo la de Nueva York.</p>
+      <p style="margin-top:10px">El índice de JP Morgan cerró en <b>785 pb</b> (Rava, 18:27 hs; Infobae), el menor nivel desde el 30 de octubre y su primer cierre debajo de 800. Los datos provisorios de la tarde marcaban 791 pb. En una semana y un día recortó 186 pb desde los 971 del 14/12.</p>
     </div>
     <div class="card">
-      <h3>Mercado cambiario · cierre del viernes</h3>
+      <h3>Mercado cambiario</h3>
       <div class="scroll"><table class="stack">
         <thead><tr><th>Referencia</th><th class="n">Precio</th><th>Comentario</th></tr></thead>
         <tbody>
-          <tr class="hl"><td><b>Mayorista</b></td><td class="n"><b>$1.621</b></td><td class="dn">+0,1%; tercera suba semanal</td></tr>
-          <tr><td>Oficial BNA</td><td class="n">$1.645</td><td>Venta, sin cambios</td></tr>
-          <tr><td>MEP</td><td class="n">$1.655–1.661</td><td>Brecha ~2,3%</td></tr>
-          <tr><td>CCL</td><td class="n">$1.752–1.758</td><td>Brecha ~8,3%</td></tr>
-          <tr><td>Blue</td><td class="n">$1.660</td><td class="up">-$5 (-0,3%)</td></tr>
+          <tr class="hl"><td><b>Mayorista</b></td><td class="n"><b>$1.628</b></td><td>Cierre del lunes: +$4 (+0,2%), con US$381,7 M operados (Infobae)</td></tr>
+          <tr><td>Oficial BNA</td><td class="n">$1.655</td><td>Venta; +$5 (+0,3%). Promedio minorista: $1.652,60 (Infobae)</td></tr>
+          <tr><td>MEP</td><td class="n">$1.673</td><td>$1.672,60; +0,1% · brecha 2,7% (Noticias Argentinas)</td></tr>
+          <tr><td>CCL</td><td class="n">$1.763</td><td>$1.762,83; +0,3% contra $1.756,96 del viernes · brecha 8,3% (Infobae, Examedia)</td></tr>
+          <tr><td>Blue</td><td class="n">$1.705</td><td>Venta; +$15 (+0,9%): cruzó los $1.700 (Infobae)</td></tr>
         </tbody>
       </table></div>
       <ul style="margin-top:12px">
-        <li><b>Hoy:</b> con los bancos cerrados no opera el mercado oficial; rigen las cotizaciones del viernes.</li>
-        <li><b>Techo de la banda:</b> ~$1.993, ~23% arriba del mayorista.</li>
-        <li><b>BCRA:</b> compró <b>US$211 M</b> en la semana pasada (US$61 M el jueves).</li>
-        <li><b>Reservas brutas (3/12):</b> <b>US$49.166 M</b> (+US$363 M).</li>
+        <li><b>Techo de la banda:</b> <b>$2.018,66</b>; el mayorista quedó ~24% por debajo (Infobae).</li>
+        <li><b>BCRA:</b> compró <b>US$71 M</b> el lunes (18,7% de la oferta del día); suma <b>US$613 M</b> en diciembre y <b>US$17.094 M</b> en el año (Infobae).</li>
+        <li><b>Reservas brutas:</b> <b>US$52.128 M</b> (<span class="up">+US$306 M</span>), máximo desde septiembre de 2019 (Infobae).</li>
       </ul>
-      <p style="font-size:13px;color:var(--muted)">Ámbito, El Destape y Canal 26; MEP y CCL con rango por diferencias entre fuentes. Brechas medidas contra el mayorista.</p>
+      <p style="font-size:13px;color:var(--muted)">Cotizaciones de cierre del lunes 21/12; el mercado de cambios abre hoy a las 10 hs. Las brechas se calculan contra el mayorista.</p>
     </div>
     </div>
   </div>
@@ -336,15 +343,15 @@ table.cmp td:first-child{font-weight:500}
   <div class="grid2">
     <div class="card">
       <h3>Diagnóstico</h3>
-      <p>Lo que en la preapertura era un ajuste moderado se profundizó con la campana: Tesla amplió la caída a ~12% tras el fin de las negociaciones con SpaceX y Nvidia a ~6%, y el castigo se contagió a todo el complejo de semiconductores y memorias. El Nasdaq pierde 1,1% y el S&amp;P 500 medio punto, mientras el Dow resiste gracias a la rotación hacia nombres no tecnológicos y a Meta. Con la Fed del miércoles, una suba de 25 pb descontada y el VIX arriba de 22, el mercado no tiene apetito por comprar la baja antes de los eventos.</p>
-      <p>En la plaza local, la rueda sin liquidación y con bancos cerrados deja al Merval con una suba marginal y poco representativa. La señal está en Nueva York: el riesgo país devuelve 14 pb del recorte del viernes, una corrección razonable después de una baja de 6%, sin cambios en la agenda de financiamiento para enero. El riesgo es que el desarme tecnológico global se extienda a los emergentes, como ya pasó en Taiwán.</p>
+      <p>El mercado local llega a la rueda con viento a favor propio: los cierres definitivos del lunes fueron mejores que los provisorios —riesgo país en <b>785 pb</b>, debajo de la barrera de 800 por primera vez desde octubre—, el BCRA sigue comprando, las reservas están en máximos desde 2019 y el pago de enero tiene respaldo. El foco político del día es doble: el Senado con el acuerdo comercial con EE.UU. al mediodía y Diputados con el Presupuesto 2027 desde las 15; una sanción sin sobresaltos consolidaría la lectura de gobernabilidad que viene comprimiendo el riesgo país.</p>
+      <p>El contexto externo, en cambio, se pone más cauto: tras cuatro subas seguidas, los futuros del Nasdaq caen ~1% por el golpe a los fabricantes de chips, el VIX rebota a 17,7, el Treasury a 10 años se sostiene en 5% y el petróleo vuelve a subir por Ormuz. Lo esperable para la apertura es una rueda selectiva: tecnología y CEDEARs de semiconductores presionados, energía y bancos mejor parados, y un mercado local que podría consolidar parte de la suba de diciembre (~+11%) antes de la votación.</p>
     </div>
     <div class="card">
       <h3>Perspectiva técnica</h3>
       <ul>
-        <li><b>Riesgo país / AL30–GD30:</b> mientras se mantenga debajo de 950–960 pb, el rebote del viernes sigue vigente; el mínimo intradiario de 904 es el próximo objetivo. Volver arriba de 1.000 reactivaría la presión.</li>
-        <li><b>Merval:</b> opera en 83.500, entre el soporte de 81.000 y la resistencia de 84.000–85.700. Con la rueda de hoy sin liquidación, la confirmación llega el miércoles.</li>
-        <li><b>Wall Street:</b> el S&amp;P 500 perforó los 7.297 del viernes y opera en ~7.260; sin una recuperación rápida, la corrección puede extenderse hacia 7.200. El Nasdaq 100 sigue siendo el más expuesto.</li>
+        <li><b>Riesgo país / AL30–GD30:</b> el cierre en 785 pb confirma la ruptura de 800 y deja como próximo objetivo la zona de 750–765 pb; 800–816 pb pasa a ser soporte (resistencia en spread) y un regreso arriba de 850 invalidaría el escenario. El AL30D (US$52,94) quedó al borde de US$53: un cierre arriba reactivaría la tendencia, con soporte en US$52.</li>
+        <li><b>Merval:</b> el cierre en 95.351 quedó en la zona de resistencia de 95.000–95.500, con la mecha del lunes mostrando demanda en 93.000. Un cierre arriba de 95.500 abriría espacio hacia 97.000–98.000; soportes en 93.000 y 91.600.</li>
+        <li><b>Wall Street:</b> el S&amp;P 500 cerró en 7.349 y los futuros lo ubican cerca de 7.320–7.330 en la apertura: soporte en 7.300 (cierre del viernes) y 7.200, resistencia en 7.400. El Nasdaq es el más expuesto: una caída de ~1% lo devolvería debajo de 24.800.</li>
       </ul>
     </div>
   </div>
@@ -352,13 +359,13 @@ table.cmp td:first-child{font-weight:500}
   <div class="profiles">
     <div class="pf c"><h3>Conservador</h3>
       <div class="mix"><i style="width:55%;background:var(--green)"></i><i style="width:25%;background:var(--cyan)"></i><i style="width:20%;background:var(--el)"></i></div>
-      <p>Tasa fija corta en pesos (LECAPs y Money Market) y caución, con la TAMAR en ~24% como referencia, teniendo en cuenta que lo operado hoy liquida el miércoles; una porción en dollar linked como cobertura, y ONs hard dollar de primera línea (YPF, Vista, Pampa) en lugar de soberanos.</p></div>
+      <p>Tasa fija en pesos (LECAPs, Money Market) y caución. Con IPC de 1,5%, mayorista nula y el dólar futuro de fin de mes casi pegado al spot ($1.630), las TEM de 2,36%–2,60% a abril y agosto de 2027 dejan tasa real positiva: conviene estirar parte del plazo en tasa fija. Una porción en dollar linked como cobertura y ONs hard dollar de primera línea (YPF, Vista, Pampa) para la parte en dólares.</p></div>
     <div class="pf m"><h3>Moderado</h3>
-      <div class="mix"><i style="width:45%;background:var(--el)"></i><i style="width:25%;background:var(--accent)"></i><i style="width:12%;background:var(--cyan)"></i><i style="width:18%;background:var(--gold)"></i></div>
-      <p>40–45% ONs corporativas de primera línea · 20–25% soberanos tramo corto (AL30/GD30), sin perseguir precio en una rueda de bajo volumen · 10–15% dollar linked · 15–20% CEDEARs de calidad, con sesgo a salud, consumo defensivo y una pata de oro, subponderando semiconductores y Tesla hasta después de la Fed.</p></div>
+      <div class="mix"><i style="width:40%;background:var(--el)"></i><i style="width:30%;background:var(--accent)"></i><i style="width:12%;background:var(--cyan)"></i><i style="width:18%;background:var(--gold)"></i></div>
+      <p>35–40% ONs corporativas de primera línea · 25–30% soberanos tramo corto (AL30/GD30), sumando de manera escalonada en retrocesos hacia 800 pb · 10–15% dollar linked · 15–20% CEDEARs de calidad: hoy no conviene perseguir semiconductores con Nvidia cayendo antes de la apertura; mejor esperar el PCE de mañana. En acciones locales, la zona de 93.000 del Merval sigue siendo la referencia para compras escalonadas.</p></div>
     <div class="pf a"><h3>Agresivo</h3>
-      <div class="mix"><i style="width:55%;background:var(--red)"></i><i style="width:45%;background:var(--gold)"></i></div>
-      <p>Soberanos largos (GD35/GD41/GD46) en escalones, usando correcciones del riesgo país hacia 940–960 pb para sumar y tomando ganancia cerca de 904. En acciones, energéticas e infraestructura con flujo propio, y bancos solo si el riesgo país se sostiene debajo de 950. En CEDEARs de semiconductores y de Tesla, esperar el 10-Q de Nvidia, la Fed y que el VIX vuelva debajo de 20 antes de buscar entradas.</p></div>
+      <div class="mix"><i style="width:60%;background:var(--red)"></i><i style="width:40%;background:var(--gold)"></i></div>
+      <p>Soberanos largos (GD35/GD41/GD46, AL38/AL41): dejar correr la posición hacia 750–765 pb, con stop arriba de 850 pb; la votación del Presupuesto es el catalizador del día. En acciones, mantener bancos y energéticas (YPF y Pampa lideraron los ADRs y el petróleo acompaña), con stop en 91.600 del Merval; agregar recién con un cierre firme arriba de 95.500.</p></div>
   </div>
   <p class="disc">Contenido informativo y educativo; no constituye una recomendación de inversión personalizada.</p>
 </div></section>
@@ -366,45 +373,45 @@ table.cmp td:first-child{font-weight:500}
 <section class="band alt" id="agenda"><div class="wrap">
   <h2>Agenda <span>a monitorear</span></h2>
   <div class="agenda">
-    <div class="ag"><b>Hoy · lun 7/12</b><span>Argentina: día no laborable, con negociación en BYMA sin liquidación y bancos cerrados. EE.UU.: rueda normal, primera semana con operatoria de 23 horas; foco en Tesla, Nvidia y los semiconductores; Toll Brothers presenta balance.</span></div>
-    <div class="ag"><b>Mar 8/12</b><span>Feriado nacional en Argentina, sin actividad bursátil ni bancaria; los Globales y ADRs operan en Nueva York. Arranca la reunión de la Fed. Decide el RBA.</span></div>
-    <div class="ag"><b>Mié 9/12</b><span>Vuelve la operatoria plena local. Decisión de la Fed (suba de 25 pb descontada). Plazo para el 10-Q de Nvidia. Broadcom presenta balance. Decide el Banco de Canadá. INDEC: producción industrial y construcción de octubre.</span></div>
-    <div class="ag"><b>Jue 10/12</b><span>CPI de noviembre en EE.UU. Decide el SNB. Senado: la Comisión de Presupuesto y Hacienda se reúne a las 15 para firmar dictamen del Presupuesto 2027. En la semana presentan balance Adobe, Costco, Lululemon y GameStop.</span></div>
-    <div class="ag"><b>Mar 15/12</b><span>INDEC publica la inflación de noviembre.</span></div>
-    <div class="ag"><b>Senado · 17/12</b><span>Sesión prevista para votar el Presupuesto 2027. El eje es el financiamiento universitario: Diputados subió la partida de $7,3 a $11 billones, Milei anticipó un veto y el Gobierno negocia llevarla a ~$9–10 billones. Si el Senado cambia el texto, vuelve a Diputados (sesión prevista el 22/12).</span></div>
-    <div class="ag"><b>Argentina</b><span>Tercera revisión del FMI y desembolso de ~US$900 M, compras del BCRA y reservas en diciembre, y armado del pago del 9 de enero (~US$4.300 M) con el BID y el swap con China.</span></div>
+    <div class="ag"><b>Mar 22/12</b><span>Senado (12 hs): acuerdo comercial y de inversiones con EE.UU. Diputados (15 hs): sanción definitiva del Presupuesto 2027 y del Súper RIGI con los cambios del Senado. EE.UU.: confianza del consumidor (Conference Board) y Fed de Richmond (12 hs ARG).</span></div>
+    <div class="ag"><b>Mié 23/12</b><span>EE.UU.: PCE de noviembre, revisión final del PIB del tercer trimestre y órdenes de bienes durables.</span></div>
+    <div class="ag"><b>Jue 24/12</b><span>Nochebuena: BYMA opera con negociación pero sin liquidación; Wall Street cierra a las 15 hs de Argentina (media rueda). Pedidos semanales por desempleo.</span></div>
+    <div class="ag"><b>Vie 25/12</b><span>Navidad: feriado en Argentina y EE.UU., sin ruedas.</span></div>
+    <div class="ag"><b>Argentina</b><span>Compras del BCRA y reservas, uso del swap con China y pago a bonistas del 9 de enero (~US$4.300–4.400 M). El 31/12 no habrá negociación en BYMA. Próxima reunión de la Fed: 26–27 de enero.</span></div>
   </div>
 </div></section>
 
+
+
 <footer class="band"><div class="wrap">
   <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" alt="ETB"><span><b>El Tiburón Bursátil</b><small>tiburonbursatil.com.ar</small></span></a>
-  <p>Fuentes: Reuters/Investing.com, Yahoo Finance, Local 10/AP, Oninvest, ZeroHedge, KuCoin/MarsBit, AP/La Nación, Rava, TradingView, companiesmarketcap.com, StockAnalysis, Infocampo, MDZ, Perfil, Canal 26, Ámbito, El Destape, Infobae, IOL y Cohen. Algunos datos varían entre fuentes; se muestran rangos o "~" cuando corresponde. Actualizado el lunes 07/12/2026, 12:10 hs.</p>
+  <p>Fuentes: Rava (Merval, AL30D, riesgo país, CEDEAR del EWZ), Infobae (riesgo país, ADRs, bonos, dólares, BCRA, reservas, banda, swap con China), EFE (panel líder), Noticias Argentinas (MEP), Examedia (CCL y caución del viernes, Adcap), Forbes Argentina y Ámbito (licitación y curva en pesos), Conclusión (agenda del Congreso), INDEC (IPC), AP (cierres de Wall Street y Fed), Yahoo Finance y TipRanks (futuros, preapertura, VIX, petróleo, oro, Treasury), Investing.com (futuros, VIX, Europa, Treasury 2Y), Saxo e IC Markets (Asia, Treasury, DXY, Ormuz), Business Recorder (Europa), Benzinga y Trading Economics (FedWatch), companiesmarketcap (ranking y megacaps), BB Investalk (Ibovespa), CoinGecko (EWZ), Banco Provincia (ONs), BYMA (calendario). Algunos datos varían entre fuentes; se muestran rangos o "~" cuando corresponde. Actualizado el martes 22/12/2026, 08:10 hs.</p>
 </div></footer>
-
 
 
 <script>
 {
-  const pts=[["1/12",969],["2/12",996],["3/12",984],["4/12",923],["7/12 12 hs",937]];
+  const pts=[["15/12",947],["16/12",877],["17/12",816],["18/12",805],["21/12",785]];
   const s=document.getElementById("rp");
   const draw=()=>{
     const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-    const pl=16,pr=16,pt=30,pb=26,lo=895,hi=1015;
+    const pl=16,pr=16,pt=30,pb=26,lo=750,hi=975;
     const x=i=>pl+i*(W-pl-pr)/(pts.length-1), y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
     const line=pts.map((p,i)=>`${i?"L":"M"}${x(i)},${y(p[1])}`).join("");
     const area=line+`L${x(pts.length-1)},${H-pb}L${x(0)},${H-pb}Z`;
-    const y1k=y(1000);
+    const yr=y(800);
     s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d" stop-opacity=".35"/><stop offset="1" stop-color="#ff4d6d" stop-opacity="0"/></linearGradient></defs>
-    <line x1="${pl}" x2="${W-pr}" y1="${y1k}" y2="${y1k}" stroke="#ffd166" stroke-dasharray="4 5" stroke-opacity=".6"/>
-    <text x="${pl}" y="${y1k-6}" fill="#ffd166" font-size="11">1.000 pb</text>
+    <line x1="${pl}" x2="${W-pr}" y1="${yr}" y2="${yr}" stroke="#ffd166" stroke-dasharray="4 5" stroke-opacity=".6"/>
+    <text x="${pl}" y="${yr-6}" fill="#ffd166" font-size="11">800 pb</text>
     <path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#ff4d6d" stroke-width="2.5" stroke-linejoin="round"/>
     ${pts.map((p,i)=>{const a=i===0?"start":i===pts.length-1?"end":"middle";return `<circle cx="${x(i)}" cy="${y(p[1])}" r="4.5" fill="#03050f" stroke="${i===pts.length-1?(p[1]>pts[i-1][1]?"#ff4d6d":"#00e5a0"):"#ff4d6d"}" stroke-width="2.5"/>
-      <text x="${x(i)}" y="${y(p[1])-10}" text-anchor="${a}" fill="#eef4ff" font-size="13" font-weight="600">${p[1].toLocaleString("es-AR")}</text>
+      <text x="${x(i)}" y="${i===pts.length-1?y(p[1])-10:y(p[1])-10}" text-anchor="${a}" fill="#eef4ff" font-size="13" font-weight="600">${p[1].toLocaleString("es-AR")}</text>
       <text x="${x(i)}" y="${H-6}" text-anchor="${a}" fill="#8aa6cc" font-size="11">${p[0]}</text>`}).join("")}`;
   };
   const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
+
 <p style="text-align:center;margin:24px 0 40px;font:15px Outfit,sans-serif"><a href="/" style="color:#3d9bff;text-decoration:none">← Volver a tiburonbursatil.com.ar</a></p>
 </body>
 </html>
